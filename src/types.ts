@@ -1,0 +1,9 @@
+export type QuizStatus='draft'|'reviewed'|'ready';
+export type QuizKind='classic'|'visual'|'myth'|'timeline'|'deep';
+export type Topic={id:string;title:string;views:number;previousViews:number;growth:number|null;source:string;url:string;reason:string};
+export type Fact={id:string;quote:string;sourceTitle:string;url:string;image?:string|null;kind?:'date'|'number'|'name'|'statement'};
+export type Question={id:string;kind:QuizKind;prompt:string;options:string[];answer:number;explanation:string;factId:string;image?:string|null;difficulty:number;status:'draft'|'reviewed';order?:string};
+export type Quiz={id:string;topicId:string;title:string;subtitle:string;kind:QuizKind;status:QuizStatus;questions:Question[];cover?:string|null;updatedAt:string};
+export type TopicMaterial={topic:Topic;extract:string;facts:Fact[];image:string|null;url:string;source:string};
+export type Adaptation={difficulty:number;formatWeights:Record<QuizKind,number>;popularityThreshold:number;log:string[];runs:number;lastAccuracy:number|null};
+export type AppState={topics:Topic[];selectedTopicId:string|null;materials:Record<string,TopicMaterial>;quizzes:Quiz[];history:{id:string;quizTitle:string;score:number;total:number;accuracy:number;date:string}[];adaptation:Adaptation;apiKey:string;generationMode:'local'|'llm';llmProvider:'openrouter'|'groq';mode:'editor'|'player'};
